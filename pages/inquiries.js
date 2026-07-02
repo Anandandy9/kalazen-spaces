@@ -8,6 +8,7 @@ import { motion, useInView } from 'framer-motion';
 import Layout from '@/components/Layout';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import EmailIcon from '@mui/icons-material/Email';
+import PhoneIcon from '@mui/icons-material/Phone';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 
@@ -287,7 +288,8 @@ export default function InquiriesPage() {
 
                   <Box sx={{ display: 'flex', flexDirection: 'column', gap: 4, mb: 6 }}>
                     {[
-                      { icon: <EmailIcon sx={{ color: '#C8602A' }} />, label: 'Email Us', value: 'studio@kalazenspaces.com' },
+                      { icon: <EmailIcon sx={{ color: '#C8602A' }} />, label: 'Email Us', value: 'studio@kalazenspaces.com', href: 'mailto:studio@kalazenspaces.com' },
+                      { icon: <PhoneIcon sx={{ color: '#C8602A' }} />, label: 'Call / WhatsApp', value: '+91 74983 85158', href: 'tel:+917498385158' },
                       { icon: <LocationOnIcon sx={{ color: '#C8602A' }} />, label: 'Based In', value: 'Pune, Maharashtra, India' },
                       { icon: <AccessTimeIcon sx={{ color: '#C8602A' }} />, label: 'Response Time', value: 'Within 24 hours' },
                     ].map((item) => (
@@ -297,7 +299,16 @@ export default function InquiriesPage() {
                           <Typography sx={{ fontSize: '0.65rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: '#9E9189', mb: 0.5 }}>
                             {item.label}
                           </Typography>
-                          <Typography variant="body1" sx={{ color: '#2C2A27', fontWeight: 400 }}>
+                          <Typography
+                            variant="body1"
+                            {...(item.href ? { component: 'a', href: item.href } : {})}
+                            sx={{
+                              color: '#2C2A27',
+                              fontWeight: 400,
+                              textDecoration: 'none',
+                              ...(item.href ? { '&:hover': { color: '#C8602A' } } : {}),
+                            }}
+                          >
                             {item.value}
                           </Typography>
                         </Box>

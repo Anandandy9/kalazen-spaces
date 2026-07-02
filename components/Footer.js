@@ -55,7 +55,7 @@ export default function Footer() {
                 <InstagramIcon fontSize="small" />
               </IconButton>
               <IconButton
-                href="https://wa.me/"
+                href="https://wa.me/917498385158"
                 target="_blank"
                 sx={{ color: 'rgba(250,248,243,0.7)', '&:hover': { color: '#7A9B8A' } }}
               >
@@ -147,9 +147,24 @@ export default function Footer() {
             <Typography variant="body2" sx={{ color: 'rgba(250,248,243,0.65)', mb: 1, fontSize: '0.85rem' }}>
               Pune, Maharashtra, India
             </Typography>
-            <Typography variant="body2" sx={{ color: 'rgba(250,248,243,0.65)', mb: 2, fontSize: '0.85rem' }}>
+            <Typography variant="body2" sx={{ color: 'rgba(250,248,243,0.65)', mb: 1, fontSize: '0.85rem' }}>
               studio@kalazenspaces.com
             </Typography>
+            <Box
+              component="a"
+              href="tel:+917498385158"
+              sx={{
+                display: 'block',
+                color: 'rgba(250,248,243,0.65)',
+                fontSize: '0.85rem',
+                textDecoration: 'none',
+                mb: 2,
+                transition: 'color 0.2s',
+                '&:hover': { color: '#C8602A' },
+              }}
+            >
+              +91 74983 85158
+            </Box>
             <Box
               component={Link}
               href="/inquiries"
